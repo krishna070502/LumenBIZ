@@ -1,0 +1,374 @@
+/* =====================================================
+   Streaming Progress Styles
+   ===================================================== */
+
+.stream-container {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+}
+
+/* Progress Bar */
+.stream-progress {
+    width: 100%;
+    height: 4px;
+    background: var(--bg-tertiary);
+    border-radius: var(--radius-full);
+    overflow: hidden;
+    position: relative;
+}
+
+.stream-progress__bar {
+    height: 100%;
+    background: linear-gradient(90deg,
+            var(--color-primary-500),
+            var(--color-secondary-500));
+    border-radius: var(--radius-full);
+    transition: width 0.3s ease;
+    position: relative;
+}
+
+.stream-progress__bar::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(90deg,
+            transparent,
+            rgba(255, 255, 255, 0.3),
+            transparent);
+    animation: shimmer 1.5s infinite;
+}
+
+@keyframes shimmer {
+    0% {
+        transform: translateX(-100%);
+    }
+
+    100% {
+        transform: translateX(100%);
+    }
+}
+
+/* Agent Activity Cards */
+.agent-stream-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+}
+
+.agent-stream-item {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+    padding: var(--spacing-md);
+    background: var(--bg-secondary);
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-primary);
+    transition: all 0.3s ease;
+}
+
+.agent-stream-item--pending {
+    opacity: 0.5;
+}
+
+.agent-stream-item--active {
+    border-color: var(--color-primary-500);
+    box-shadow: 0 0 20px rgba(14, 165, 233, 0.2);
+    animation: pulse-border 2s infinite;
+}
+
+.agent-stream-item--complete {
+    border-color: var(--color-accent-500);
+    opacity: 1;
+}
+
+.agent-stream-item--error {
+    border-color: var(--color-error-500);
+    opacity: 0.8;
+}
+
+@keyframes pulse-border {
+
+    0%,
+    100% {
+        box-shadow: 0 0 10px rgba(14, 165, 233, 0.2);
+    }
+
+    50% {
+        box-shadow: 0 0 25px rgba(14, 165, 233, 0.4);
+    }
+}
+
+.agent-stream-icon {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+    background: var(--bg-tertiary);
+    border-radius: var(--radius-md);
+}
+
+.agent-stream-icon--active {
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.agent-stream-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.agent-stream-name {
+    font-weight: 600;
+    color: var(--text-primary);
+    font-size: 0.875rem;
+}
+
+.agent-stream-task {
+    font-size: 0.75rem;
+    color: var(--text-tertiary);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    max-width: 250px;
+}
+
+.agent-stream-status {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+}
+
+.agent-stream-check {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75rem;
+}
+
+.agent-stream-check--success {
+    background: var(--color-accent-500);
+    color: white;
+}
+
+.agent-stream-check--error {
+    background: var(--color-error-500);
+    color: white;
+}
+
+.agent-stream-confidence {
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+}
+
+/* Typing Indicator */
+.typing-indicator {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+    padding: var(--spacing-sm) var(--spacing-md);
+    background: var(--bg-secondary);
+    border-radius: var(--radius-lg);
+    width: fit-content;
+}
+
+.typing-indicator__dot {
+    width: 8px;
+    height: 8px;
+    background: var(--color-primary-500);
+    border-radius: 50%;
+    animation: bounce 1.4s infinite ease-in-out both;
+}
+
+.typing-indicator__dot:nth-child(1) {
+    animation-delay: -0.32s;
+}
+
+.typing-indicator__dot:nth-child(2) {
+    animation-delay: -0.16s;
+}
+
+@keyframes bounce {
+
+    0%,
+    80%,
+    100% {
+        transform: scale(0);
+    }
+
+    40% {
+        transform: scale(1);
+    }
+}
+
+/* Live Event Feed */
+.event-feed {
+    max-height: 300px;
+    overflow-y: auto;
+    padding: var(--spacing-sm);
+    background: var(--bg-tertiary);
+    border-radius: var(--radius-md);
+    font-family: monospace;
+    font-size: 0.75rem;
+}
+
+.event-feed__item {
+    display: flex;
+    gap: var(--spacing-sm);
+    padding: var(--spacing-xs) 0;
+    border-bottom: 1px solid var(--border-primary);
+}
+
+.event-feed__time {
+    color: var(--text-tertiary);
+    flex-shrink: 0;
+}
+
+.event-feed__type {
+    color: var(--color-primary-400);
+    font-weight: 600;
+    flex-shrink: 0;
+    min-width: 100px;
+}
+
+.event-feed__data {
+    color: var(--text-secondary);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* Roadmap Stream */
+.roadmap-stream {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+    animation: fadeIn 0.5s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.roadmap-stream__step {
+    display: flex;
+    gap: var(--spacing-md);
+    padding: var(--spacing-md);
+    background: var(--bg-secondary);
+    border-radius: var(--radius-md);
+    border-left: 3px solid var(--color-primary-500);
+    animation: slideIn 0.3s ease;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateX(-20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.roadmap-stream__number {
+    width: 28px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--color-primary-500);
+    color: white;
+    border-radius: 50%;
+    font-weight: 600;
+    font-size: 0.875rem;
+    flex-shrink: 0;
+}
+
+.roadmap-stream__content {
+    flex: 1;
+}
+
+.roadmap-stream__title {
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: var(--spacing-xs);
+}
+
+.roadmap-stream__desc {
+    color: var(--text-secondary);
+    font-size: 0.875rem;
+    line-height: 1.5;
+}
+
+.roadmap-stream__meta {
+    display: flex;
+    gap: var(--spacing-md);
+    margin-top: var(--spacing-xs);
+    font-size: 0.75rem;
+    color: var(--text-tertiary);
+}
+
+/* Summary Stream */
+.summary-stream {
+    padding: var(--spacing-lg);
+    background: linear-gradient(135deg,
+            rgba(14, 165, 233, 0.1),
+            rgba(217, 70, 239, 0.1));
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border-primary);
+    animation: fadeIn 0.5s ease;
+}
+
+.summary-stream__text {
+    color: var(--text-primary);
+    line-height: 1.6;
+    white-space: pre-wrap;
+}
+
+/* Stop Button */
+.stream-stop {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacing-sm);
+    padding: var(--spacing-sm) var(--spacing-lg);
+    background: var(--color-error-500);
+    color: white;
+    border: none;
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    font-weight: 500;
+    transition: all 0.2s;
+}
+
+.stream-stop:hover {
+    background: var(--color-error-600);
+    transform: scale(1.02);
+}
